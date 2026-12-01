@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { meals, nutrition, waterGoal, waterStart, weeklyWater } from "@/data/sample";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/diet")({
+export const Route = createFileRoute("/_authenticated/diet")({
   head: () => pageHead("Diet", "Plan today's meals and track your water intake in OneHome."),
   component: Diet,
 });

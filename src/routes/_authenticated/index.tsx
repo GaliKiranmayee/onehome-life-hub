@@ -20,7 +20,7 @@ import {
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () =>
     pageHead("Dashboard", "Your day at a glance in OneHome: appointments, reminders, tasks, meals, water and activity."),
   component: Dashboard,

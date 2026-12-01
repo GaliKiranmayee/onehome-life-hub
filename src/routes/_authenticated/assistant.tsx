@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { assistantFallback, assistantReplies, assistantSuggestions, sampleUser } from "@/data/sample";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/assistant")({
+export const Route = createFileRoute("/_authenticated/assistant")({
   head: () => pageHead("AI Personal Assistant", "Preview of the OneHome assistant for organising your daily activities."),
   component: Assistant,
 });

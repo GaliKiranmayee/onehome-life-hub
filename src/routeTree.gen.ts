@@ -9,82 +9,108 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AssistantRouteImport } from './routes/assistant'
-import { Route as DietRouteImport } from './routes/diet'
-import { Route as FamilyRouteImport } from './routes/family'
-import { Route as FitnessRouteImport } from './routes/fitness'
-import { Route as HealthcareRouteImport } from './routes/healthcare'
-import { Route as ShoppingRouteImport } from './routes/shopping'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
+import { Route as AuthenticatedDietRouteImport } from './routes/_authenticated/diet'
+import { Route as AuthenticatedFamilyRouteImport } from './routes/_authenticated/family'
+import { Route as AuthenticatedFitnessRouteImport } from './routes/_authenticated/fitness'
+import { Route as AuthenticatedHealthcareRouteImport } from './routes/_authenticated/healthcare'
+import { Route as AuthenticatedShoppingRouteImport } from './routes/_authenticated/shopping'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AssistantRoute = AssistantRouteImport.update({
+const AuthenticatedAssistantRoute = AuthenticatedAssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const DietRoute = DietRouteImport.update({
+const AuthenticatedDietRoute = AuthenticatedDietRouteImport.update({
   id: '/diet',
   path: '/diet',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const FamilyRoute = FamilyRouteImport.update({
+const AuthenticatedFamilyRoute = AuthenticatedFamilyRouteImport.update({
   id: '/family',
   path: '/family',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const FitnessRoute = FitnessRouteImport.update({
+const AuthenticatedFitnessRoute = AuthenticatedFitnessRouteImport.update({
   id: '/fitness',
   path: '/fitness',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const HealthcareRoute = HealthcareRouteImport.update({
+const AuthenticatedHealthcareRoute = AuthenticatedHealthcareRouteImport.update({
   id: '/healthcare',
   path: '/healthcare',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ShoppingRoute = ShoppingRouteImport.update({
+const AuthenticatedShoppingRoute = AuthenticatedShoppingRouteImport.update({
   id: '/shopping',
   path: '/shopping',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
-  '/diet': typeof DietRoute
-  '/family': typeof FamilyRoute
-  '/fitness': typeof FitnessRoute
-  '/healthcare': typeof HealthcareRoute
-  '/shopping': typeof ShoppingRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/auth': typeof AuthRoute
+  '/signup': typeof SignupRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
+  '/diet': typeof AuthenticatedDietRoute
+  '/family': typeof AuthenticatedFamilyRoute
+  '/fitness': typeof AuthenticatedFitnessRoute
+  '/healthcare': typeof AuthenticatedHealthcareRoute
+  '/shopping': typeof AuthenticatedShoppingRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
-  '/diet': typeof DietRoute
-  '/family': typeof FamilyRoute
-  '/fitness': typeof FitnessRoute
-  '/healthcare': typeof HealthcareRoute
-  '/shopping': typeof ShoppingRoute
+  '/auth': typeof AuthRoute
+  '/signup': typeof SignupRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
+  '/diet': typeof AuthenticatedDietRoute
+  '/family': typeof AuthenticatedFamilyRoute
+  '/fitness': typeof AuthenticatedFitnessRoute
+  '/healthcare': typeof AuthenticatedHealthcareRoute
+  '/shopping': typeof AuthenticatedShoppingRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
-  '/diet': typeof DietRoute
-  '/family': typeof FamilyRoute
-  '/fitness': typeof FitnessRoute
-  '/healthcare': typeof HealthcareRoute
-  '/shopping': typeof ShoppingRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/signup': typeof SignupRoute
+  '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
+  '/_authenticated/diet': typeof AuthenticatedDietRoute
+  '/_authenticated/family': typeof AuthenticatedFamilyRoute
+  '/_authenticated/fitness': typeof AuthenticatedFitnessRoute
+  '/_authenticated/healthcare': typeof AuthenticatedHealthcareRoute
+  '/_authenticated/shopping': typeof AuthenticatedShoppingRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/signup'
     | '/assistant'
     | '/diet'
     | '/family'
@@ -93,96 +119,137 @@ export interface FileRouteTypes {
     | '/shopping'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/auth'
+    | '/signup'
     | '/assistant'
     | '/diet'
     | '/family'
     | '/fitness'
     | '/healthcare'
     | '/shopping'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/assistant'
-    | '/diet'
-    | '/family'
-    | '/fitness'
-    | '/healthcare'
-    | '/shopping'
+    | '/_authenticated'
+    | '/auth'
+    | '/signup'
+    | '/_authenticated/assistant'
+    | '/_authenticated/diet'
+    | '/_authenticated/family'
+    | '/_authenticated/fitness'
+    | '/_authenticated/healthcare'
+    | '/_authenticated/shopping'
+    | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AssistantRoute: typeof AssistantRoute
-  DietRoute: typeof DietRoute
-  FamilyRoute: typeof FamilyRoute
-  FitnessRoute: typeof FitnessRoute
-  HealthcareRoute: typeof HealthcareRoute
-  ShoppingRoute: typeof ShoppingRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/assistant': {
-      id: '/assistant'
+    '/_authenticated/assistant': {
+      id: '/_authenticated/assistant'
       path: '/assistant'
       fullPath: '/assistant'
-      preLoaderRoute: typeof AssistantRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedAssistantRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/diet': {
-      id: '/diet'
+    '/_authenticated/diet': {
+      id: '/_authenticated/diet'
       path: '/diet'
       fullPath: '/diet'
-      preLoaderRoute: typeof DietRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedDietRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/family': {
-      id: '/family'
+    '/_authenticated/family': {
+      id: '/_authenticated/family'
       path: '/family'
       fullPath: '/family'
-      preLoaderRoute: typeof FamilyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFamilyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/fitness': {
-      id: '/fitness'
+    '/_authenticated/fitness': {
+      id: '/_authenticated/fitness'
       path: '/fitness'
       fullPath: '/fitness'
-      preLoaderRoute: typeof FitnessRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFitnessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/healthcare': {
-      id: '/healthcare'
+    '/_authenticated/healthcare': {
+      id: '/_authenticated/healthcare'
       path: '/healthcare'
       fullPath: '/healthcare'
-      preLoaderRoute: typeof HealthcareRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedHealthcareRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/shopping': {
-      id: '/shopping'
+    '/_authenticated/shopping': {
+      id: '/_authenticated/shopping'
       path: '/shopping'
       fullPath: '/shopping'
-      preLoaderRoute: typeof ShoppingRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedShoppingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
+  AuthenticatedDietRoute: typeof AuthenticatedDietRoute
+  AuthenticatedFamilyRoute: typeof AuthenticatedFamilyRoute
+  AuthenticatedFitnessRoute: typeof AuthenticatedFitnessRoute
+  AuthenticatedHealthcareRoute: typeof AuthenticatedHealthcareRoute
+  AuthenticatedShoppingRoute: typeof AuthenticatedShoppingRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
+  AuthenticatedDietRoute: AuthenticatedDietRoute,
+  AuthenticatedFamilyRoute: AuthenticatedFamilyRoute,
+  AuthenticatedFitnessRoute: AuthenticatedFitnessRoute,
+  AuthenticatedHealthcareRoute: AuthenticatedHealthcareRoute,
+  AuthenticatedShoppingRoute: AuthenticatedShoppingRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AssistantRoute: AssistantRoute,
-  DietRoute: DietRoute,
-  FamilyRoute: FamilyRoute,
-  FitnessRoute: FitnessRoute,
-  HealthcareRoute: HealthcareRoute,
-  ShoppingRoute: ShoppingRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

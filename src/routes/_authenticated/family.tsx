@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { familyMembers, familySchedule, householdTasks } from "@/data/sample";
 
-export const Route = createFileRoute("/family")({
+export const Route = createFileRoute("/_authenticated/family")({
   head: () => pageHead("Family Management", "Share household tasks and family schedules in OneHome."),
   component: Family,
 });

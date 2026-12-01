@@ -8,7 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { appointments, medications } from "@/data/sample";
 
-export const Route = createFileRoute("/healthcare")({
+export const Route = createFileRoute("/_authenticated/healthcare")({
   head: () => pageHead("Healthcare", "Keep medical appointments and medication times organised in OneHome."),
   component: Healthcare,
 });

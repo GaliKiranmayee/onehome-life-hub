@@ -10,7 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { shoppingCategories, shoppingItems } from "@/data/sample";
 
-export const Route = createFileRoute("/shopping")({
+export const Route = createFileRoute("/_authenticated/shopping")({
   head: () => pageHead("Shopping", "A simple grocery and shopping checklist in OneHome."),
   component: Shopping,
 });

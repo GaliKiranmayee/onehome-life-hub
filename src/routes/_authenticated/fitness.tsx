@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { exercises, fitness, weeklySteps } from "@/data/sample";
 
-export const Route = createFileRoute("/fitness")({
+export const Route = createFileRoute("/_authenticated/fitness")({
   head: () => pageHead("Fitness", "Track today's activity and exercises in OneHome."),
   component: Fitness,
 });

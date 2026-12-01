@@ -36,3 +36,5 @@ use the editor.
 - Navigation entries are defined once in `src/data/nav.ts` and used by the sidebar and dashboard. Why: single source for sections.
 - Charts are plain CSS/SVG, not a chart library. Why: renders identically on server and browser.
 - Any screen showing sample or not-yet-connected features must say so visibly (SampleBadge / notice). Why: user requirement not to imply working storage, reminders, AI or medical advice.
+- Every signed-in page lives under `src/routes/_authenticated/`; its `route.tsx` is the only login gate and holds the app shell (sidebar, header, footer). Public pages are `/auth` (log in) and `/signup`. Why: one gate, no per-page checks, and auth pages render without the sidebar.
+- The signed-in person is read from the gate's route context (`account`), never from sample data. Sign-in form rules and error wording live in `src/lib/auth-forms.ts`. Why: one source for who is logged in and for validation.
