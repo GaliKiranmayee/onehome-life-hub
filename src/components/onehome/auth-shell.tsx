@@ -42,7 +42,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
           </ul>
         </div>
         <p className="relative text-xs text-muted-foreground">
-          First preview: the sections inside currently show sample information, and nothing is medical advice.
+          Preview: most sections inside currently show sample information, and nothing is medical advice.
         </p>
       </aside>
 

@@ -29,7 +29,8 @@ export function SampleBadge({ children = "Sample data", className }: { children?
   );
 }
 
-export function PageHeader({ icon, title, description, children }: { icon: LucideIcon; title: string; description: string; children?: ReactNode }) {
+// sample={false} is for sections whose content is really saved, so they carry no sample badge.
+export function PageHeader({ icon, title, description, children, sample = true }: { icon: LucideIcon; title: string; description: string; children?: ReactNode; sample?: boolean }) {
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-3">
@@ -41,7 +42,7 @@ export function PageHeader({ icon, title, description, children }: { icon: Lucid
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {children}
-        <SampleBadge />
+        {sample ? <SampleBadge /> : null}
       </div>
     </div>
   );

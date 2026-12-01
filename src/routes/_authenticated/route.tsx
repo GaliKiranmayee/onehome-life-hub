@@ -1,4 +1,4 @@
-import { Link, Outlet, createFileRoute, redirect } from "@tanstack/react-router";
+import { Link, Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router";
 
 import { AppSidebar, BrandMark } from "@/components/onehome/app-sidebar";
 import { SampleBadge } from "@/components/onehome/bits";
@@ -36,7 +36,11 @@ function GatePending() {
   );
 }
 
+// Sections whose content is really saved to the account, so the "sample data" badge is hidden there.
+const savedSections = ["/shopping"];
+
 function AppLayout() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background">
@@ -53,7 +57,7 @@ function AppLayout() {
                 All Your Life, One Platform
               </span>
             </div>
-            <SampleBadge>Preview · sample data</SampleBadge>
+            {savedSections.includes(pathname) ? <span /> : <SampleBadge>Preview · sample data</SampleBadge>}
           </header>
           <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
             <div className="mx-auto w-full max-w-6xl">
@@ -61,8 +65,8 @@ function AppLayout() {
             </div>
           </main>
           <footer className="border-t px-4 py-4 text-center text-xs text-muted-foreground sm:px-6">
-            First preview of OneHome. Everything shown is sample information, changes are not saved yet, and
-            nothing here is medical advice.
+            Preview of OneHome. Your shopping list is saved to your account; the other sections show sample
+            information that is not saved yet. Nothing here is medical advice.
           </footer>
         </div>
       </div>

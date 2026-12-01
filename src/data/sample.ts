@@ -92,20 +92,6 @@ export const exercises = [
   { id: "e4", name: "Plank hold", detail: "3 × 40 sec · Core", done: false },
 ];
 
-export const shoppingItems = [
-  { id: "s1", name: "Milk (1 litre)", category: "Dairy", done: true },
-  { id: "s2", name: "Curd", category: "Dairy", done: false },
-  { id: "s3", name: "Tomatoes (1 kg)", category: "Vegetables & Fruit", done: false },
-  { id: "s4", name: "Spinach", category: "Vegetables & Fruit", done: false },
-  { id: "s5", name: "Bananas", category: "Vegetables & Fruit", done: true },
-  { id: "s6", name: "Brown rice (2 kg)", category: "Pantry", done: false },
-  { id: "s7", name: "Whole wheat flour", category: "Pantry", done: false },
-  { id: "s8", name: "Dish soap", category: "Household", done: false },
-  { id: "s9", name: "Notebook and pens", category: "Other", done: false },
-];
-
-export const shoppingCategories = ["Vegetables & Fruit", "Dairy", "Pantry", "Household", "Other"] as const;
-
 export const familyMembers = [
   { id: "f1", name: "Aarav", role: "You", initials: "AS" },
   { id: "f2", name: "Priya", role: "Partner", initials: "PS" },
