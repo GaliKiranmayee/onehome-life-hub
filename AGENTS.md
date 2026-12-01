@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All demo content lives in `src/data/sample.ts`; pages import from it. Why: one place to swap for real storage later.
+- Shared page building blocks (PageHeader, Panel, StatCard, CheckRow, BarChart, ProgressRing) live in `src/components/onehome/bits.tsx`; reuse them for new sections. Why: consistent look.
+- Navigation entries are defined once in `src/data/nav.ts` and used by the sidebar and dashboard. Why: single source for sections.
+- Charts are plain CSS/SVG, not a chart library. Why: renders identically on server and browser.
+- Any screen showing sample or not-yet-connected features must say so visibly (SampleBadge / notice). Why: user requirement not to imply working storage, reminders, AI or medical advice.

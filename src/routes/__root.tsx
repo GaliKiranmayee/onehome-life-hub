@@ -11,6 +11,9 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { AppSidebar, BrandMark } from "../components/onehome/app-sidebar";
+import { SampleBadge } from "../components/onehome/bits";
+import { SidebarProvider, SidebarTrigger } from "../components/ui/sidebar";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,21 +84,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "OneHome – All Your Life, One Platform" },
+      { name: "description", content: "OneHome brings your health, diet, fitness, shopping and family plans together in one simple place." },
+      { name: "author", content: "OneHome" },
+      { property: "og:title", content: "OneHome – All Your Life, One Platform" },
+      { property: "og:description", content: "OneHome brings your health, diet, fitness, shopping and family plans together in one simple place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +132,35 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SidebarProvider>
+        <div className="flex min-h-screen w-full bg-background">
+          <AppSidebar />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <header className="sticky top-0 z-20 grid h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b bg-background/85 px-3 backdrop-blur-md sm:px-6">
+              <div className="flex min-w-0 items-center gap-2">
+                <SidebarTrigger aria-label="Toggle menu" />
+                <Link to="/" className="flex min-w-0 items-center gap-2 md:hidden">
+                  <BrandMark className="size-7 rounded-lg" />
+                  <span className="truncate font-display text-base font-semibold text-foreground">OneHome</span>
+                </Link>
+                <span className="hidden truncate text-sm text-muted-foreground md:inline">
+                  All Your Life, One Platform
+                </span>
+              </div>
+              <SampleBadge>Preview · sample data</SampleBadge>
+            </header>
+            <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+              <div className="mx-auto w-full max-w-6xl">
+                <Outlet />
+              </div>
+            </main>
+            <footer className="border-t px-4 py-4 text-center text-xs text-muted-foreground sm:px-6">
+              First preview of OneHome. Everything shown is sample information, changes are not saved yet, and
+              nothing here is medical advice.
+            </footer>
+          </div>
+        </div>
+      </SidebarProvider>
     </QueryClientProvider>
   );
 }
