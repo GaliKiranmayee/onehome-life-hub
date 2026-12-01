@@ -65,3 +65,9 @@ export function accountInitials(account: Pick<Account, "name" | "email">): strin
   if (first) return (first + (words.length > 1 ? (words.at(-1)?.[0] ?? "") : "")).toUpperCase();
   return (account.email[0] ?? "?").toUpperCase();
 }
+
+// Dashboard heading: the time-of-day greeting with the signed-in person's own name, or a neutral welcome when no name is saved.
+export function dashboardGreeting(timeGreeting: string, account: Pick<Account, "name">): string {
+  const name = account.name.trim();
+  return name ? `${timeGreeting}, ${name}` : "Welcome to OneHome";
+}

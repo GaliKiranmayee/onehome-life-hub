@@ -1,8 +1,6 @@
 // All content in this file is fictional sample data for the first version of OneHome.
 // Nothing here is real personal, patient or medical information.
 
-export const sampleUser = { name: "Aarav", fullName: "Aarav Sharma", initials: "AS" };
-
 export const appointments = [
   { id: "a1", title: "General check-up", who: "Dr. Sample (General Physician)", when: "Today · 10:30 AM", place: "Sample City Clinic", kind: "Health", status: "upcoming" },
   { id: "a2", title: "Dental cleaning", who: "Dr. Example (Dentist)", when: "Thu · 4:00 PM", place: "Example Dental Care", kind: "Health", status: "upcoming" },

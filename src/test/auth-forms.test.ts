@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { accountInitials, authErrorMessage, loginSchema, signupSchema } from "@/lib/auth-forms";
+import { accountInitials, authErrorMessage, dashboardGreeting, loginSchema, signupSchema } from "@/lib/auth-forms";
 
 const valid = { name: "Test Person", email: "person@example.com", password: "sunny-day-42", confirmPassword: "sunny-day-42" };
 
@@ -39,5 +39,14 @@ describe("messages and initials", () => {
   it("uses the name for initials and falls back to the email", () => {
     expect(accountInitials({ name: "Test Person", email: "p@example.com" })).toBe("TP");
     expect(accountInitials({ name: "", email: "p@example.com" })).toBe("P");
+  });
+
+  it("greets the signed-in person by their own name", () => {
+    expect(dashboardGreeting("Good evening", { name: "Test Person" })).toBe("Good evening, Test Person");
+  });
+
+  it("falls back to a friendly welcome when no name is saved", () => {
+    expect(dashboardGreeting("Good evening", { name: "" })).toBe("Welcome to OneHome");
+    expect(dashboardGreeting("Good evening", { name: "   " })).toBe("Welcome to OneHome");
   });
 });

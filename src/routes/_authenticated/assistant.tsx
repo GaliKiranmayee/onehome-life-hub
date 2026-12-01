@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { Bot, Info, Send, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -6,7 +6,8 @@ import { PageHeader } from "@/components/onehome/bits";
 import { pageHead } from "@/components/onehome/head";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { assistantFallback, assistantReplies, assistantSuggestions, sampleUser } from "@/data/sample";
+import { assistantFallback, assistantReplies, assistantSuggestions } from "@/data/sample";
+import { accountInitials } from "@/lib/auth-forms";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/assistant")({
@@ -14,11 +15,14 @@ export const Route = createFileRoute("/_authenticated/assistant")({
   component: Assistant,
 });
 
+const gate = getRouteApi("/_authenticated");
+
 type Message = { id: number; from: "user" | "assistant"; text: string };
 
 function Assistant() {
+  const account = gate.useRouteContext({ select: (c) => c.account });
   const [messages, setMessages] = useState<Message[]>([
-    { id: 0, from: "assistant", text: `Hi ${sampleUser.name}! I'm the OneHome assistant preview. Ask me about organising your day and I'll show an example answer.` },
+    { id: 0, from: "assistant", text: `Hi${account.name ? ` ${account.name}` : ""}! I'm the OneHome assistant preview. Ask me about organising your day and I'll show an example answer.` },
   ]);
   const [draft, setDraft] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
@@ -67,7 +71,7 @@ function Assistant() {
                   m.from === "user" ? "bg-brand text-primary-foreground" : "bg-secondary text-secondary-foreground",
                 )}
               >
-                {m.from === "user" ? sampleUser.initials : <Bot className="size-4" aria-hidden="true" />}
+                {m.from === "user" ? accountInitials(account) : <Bot className="size-4" aria-hidden="true" />}
               </span>
               <div className={cn("max-w-[80%] rounded-2xl px-4 py-2.5 text-sm", m.from === "user" ? "rounded-tr-sm bg-primary text-primary-foreground" : "rounded-tl-sm bg-muted text-foreground")}>
                 {m.from === "assistant" && m.id > 0 ? (

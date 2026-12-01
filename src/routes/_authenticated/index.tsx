@@ -12,11 +12,11 @@ import {
   meals,
   pendingTasks,
   reminders,
-  sampleUser,
   waterGoal,
   waterStart,
   weeklyTasksDone,
 } from "@/data/sample";
+import { dashboardGreeting } from "@/lib/auth-forms";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -33,6 +33,7 @@ function Dashboard() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => setNow(new Date()), []);
   const [tasks, setTasks] = useState(pendingTasks);
+  const account = Route.useRouteContext({ select: (c) => c.account });
 
   const hour = now?.getHours() ?? 9;
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
@@ -50,15 +51,15 @@ function Dashboard() {
               <span data-testid="today-date">{now ? format(now, "EEEE, d MMMM yyyy") : "\u00a0"}</span>
             </p>
             <h1 className="mt-2 text-3xl font-semibold text-foreground sm:text-4xl">
-              {greeting}, {sampleUser.name}
+              {dashboardGreeting(greeting, account)}
             </h1>
             <p className="mt-2 max-w-xl text-sm text-secondary-foreground sm:text-base">
-              Welcome to OneHome. Today you have {todayAppointments} appointments, {reminders.length} reminders and{" "}
+              {account.name ? "Welcome to OneHome. " : ""}Today you have {todayAppointments} appointments, {reminders.length} reminders and{" "}
               {open} pending tasks.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <SampleBadge className="bg-card/80">Sample profile</SampleBadge>
+            <SampleBadge className="bg-card/80">Sample overview</SampleBadge>
             <Link
               to="/assistant"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
